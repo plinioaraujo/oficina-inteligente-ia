@@ -1,0 +1,8 @@
+{
+  "name": "Oficina Inteligente IA",
+  "description": "Protótipo visual de alta fidelidade para gestão de oficinas mecânicas com Painel Administrativo e Portal do Cliente mobile-first.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

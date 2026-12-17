@@ -1,0 +1,390 @@
+/* ==========================================================================
+   OFICINA INTELIGENTE IA — DESIGN TOKENS & BASE SYSTEM
+   Estrutura modular pronta para migração ao Google Apps Script HtmlService
+   ========================================================================== */
+
+:root {
+  /* Paleta institucional */
+  --oi-navy-950: #071529;
+  --oi-navy-900: #0b1f3a;
+  --oi-navy-800: #132d52;
+  --oi-navy-700: #1e3e6b;
+
+  /* Azul de interação */
+  --oi-blue-600: #1d5ce6;
+  --oi-blue-700: #1749ba;
+  --oi-blue-500: #3370f2;
+  --oi-blue-100: #e8f0fe;
+  --oi-blue-50: #f3f7ff;
+
+  /* Superfícies neutras frias (<5% saturação) */
+  --oi-canvas: #f5f7fb;
+  --oi-surface: #ffffff;
+  --oi-surface-subtle: #f8fafc;
+  --oi-border: #e2e8f0;
+  --oi-border-strong: #cbd5e1;
+
+  /* Tipografia neutra com contraste WCAG AA */
+  --oi-text-primary: #0f172a;
+  --oi-text-secondary: #475569;
+  --oi-text-muted: #64748b;
+
+  /* Semântica operacional (nunca usar cor isolada sem ícone/texto) */
+  --oi-success: #15803d;
+  --oi-success-bg: #f0fdf4;
+  --oi-warning: #b45309;
+  --oi-warning-bg: #fffbeb;
+  --oi-danger: #b91c1c;
+  --oi-danger-bg: #fef2f2;
+  --oi-info: #1d4ed8;
+  --oi-info-bg: #eff6ff;
+
+  /* Tipografia */
+  --oi-font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --oi-font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Dimensões e espaçamentos */
+  --oi-sidebar-width: 256px;
+  --oi-topbar-height: 64px;
+  --oi-radius-sm: 6px;
+  --oi-radius-md: 10px;
+  --oi-radius-lg: 14px;
+  --oi-shadow-subtle: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --oi-shadow-dropdown: 0 10px 28px rgba(11, 31, 58, 0.12);
+  --oi-transition: 160ms cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Sobrescritas suaves de variáveis Bootstrap 5 */
+  --bs-primary: #1d5ce6;
+  --bs-primary-rgb: 29, 92, 230;
+  --bs-body-font-family: var(--oi-font-sans);
+  --bs-body-bg: var(--oi-canvas);
+  --bs-body-color: var(--oi-text-primary);
+  --bs-border-color: var(--oi-border);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--oi-font-sans);
+  background-color: var(--oi-canvas);
+  color: var(--oi-text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.oi-mono,
+.oi-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.oi-mono {
+  font-family: var(--oi-font-mono);
+}
+
+/* Foco visível acessível */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--oi-blue-600);
+  outline-offset: 2px;
+}
+
+/* Botões comerciais consistentes */
+.oi-btn-primary {
+  background-color: var(--oi-blue-600);
+  border: 1px solid var(--oi-blue-600);
+  color: #ffffff;
+  font-size: 0.875rem;
+  font-weight: 600;
+  padding: 0.5rem 1rem;
+  border-radius: var(--oi-radius-sm);
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color var(--oi-transition), border-color var(--oi-transition), transform var(--oi-transition);
+}
+
+.oi-btn-primary:hover,
+.oi-btn-primary:focus {
+  background-color: var(--oi-blue-700);
+  border-color: var(--oi-blue-700);
+  color: #ffffff;
+}
+
+.oi-btn-navy {
+  background-color: var(--oi-navy-900);
+  border: 1px solid var(--oi-navy-900);
+  color: #ffffff;
+  font-size: 0.875rem;
+  font-weight: 600;
+  padding: 0.5rem 1rem;
+  border-radius: var(--oi-radius-sm);
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color var(--oi-transition);
+}
+
+.oi-btn-navy:hover,
+.oi-btn-navy:focus {
+  background-color: var(--oi-navy-800);
+  border-color: var(--oi-navy-800);
+  color: #ffffff;
+}
+
+.oi-btn-ghost {
+  background-color: var(--oi-surface);
+  border: 1px solid var(--oi-border);
+  color: var(--oi-text-primary);
+  font-size: 0.875rem;
+  font-weight: 500;
+  padding: 0.5rem 0.9rem;
+  border-radius: var(--oi-radius-sm);
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color var(--oi-transition), border-color var(--oi-transition);
+}
+
+.oi-btn-ghost:hover {
+  background-color: var(--oi-surface-subtle);
+  border-color: var(--oi-border-strong);
+  color: var(--oi-text-primary);
+}
+
+.oi-icon-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--oi-radius-sm);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--oi-text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color var(--oi-transition), color var(--oi-transition);
+}
+
+.oi-icon-btn:hover {
+  background-color: var(--oi-surface-subtle);
+  color: var(--oi-text-primary);
+}
+
+/* Superfície padrão de cartão SaaS (elevação única, borda discreta) */
+.oi-card {
+  background-color: var(--oi-surface);
+  border: 1px solid var(--oi-border);
+  border-radius: var(--oi-radius-md);
+}
+
+.oi-card-header {
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--oi-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.oi-card-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--oi-text-primary);
+  margin: 0;
+}
+
+.oi-card-subtitle {
+  font-size: 0.8125rem;
+  color: var(--oi-text-muted);
+  margin: 0.15rem 0 0;
+}
+
+.oi-card-body {
+  padding: 1.25rem;
+}
+
+/* Status semânticos limpos (texto + ícone, sem cápsulas exageradas) */
+.oi-status-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.oi-status-label.is-neutral { color: var(--oi-text-secondary); }
+.oi-status-label.is-info { color: var(--oi-info); }
+.oi-status-label.is-warning { color: var(--oi-warning); }
+.oi-status-label.is-primary { color: var(--oi-blue-600); }
+.oi-status-label.is-success { color: var(--oi-success); }
+.oi-status-label.is-danger { color: var(--oi-danger); }
+
+/* Placa automotiva estilo Mercosul discreta e legível */
+.oi-plate {
+  font-family: var(--oi-font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--oi-navy-900);
+  background-color: var(--oi-surface-subtle);
+  border: 1px solid var(--oi-border-strong);
+  border-radius: 4px;
+  padding: 0.125rem 0.45rem;
+  display: inline-block;
+  white-space: nowrap;
+}
+
+/* Controle segmentado de filtros */
+.oi-segmented {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  background-color: var(--oi-canvas);
+  border: 1px solid var(--oi-border);
+  border-radius: 8px;
+  flex-wrap: wrap;
+}
+
+.oi-segmented-btn {
+  border: none;
+  background: transparent;
+  color: var(--oi-text-secondary);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  padding: 0.4rem 0.75rem;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color var(--oi-transition), color var(--oi-transition);
+}
+
+.oi-segmented-btn:hover {
+  color: var(--oi-text-primary);
+}
+
+.oi-segmented-btn.is-active {
+  background-color: var(--oi-surface);
+  color: var(--oi-navy-900);
+  font-weight: 600;
+  box-shadow: var(--oi-shadow-subtle);
+}
+
+/* Tabelas SaaS densas e alinhadas */
+.oi-table {
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+}
+
+.oi-table thead th {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--oi-text-muted);
+  background-color: var(--oi-surface-subtle);
+  border-bottom: 1px solid var(--oi-border);
+  padding: 0.75rem 1rem;
+  white-space: nowrap;
+}
+
+.oi-table tbody td {
+  font-size: 0.875rem;
+  color: var(--oi-text-primary);
+  border-bottom: 1px solid var(--oi-border);
+  padding: 0.75rem 1rem;
+  vertical-align: middle;
+}
+
+.oi-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.oi-table tbody tr {
+  transition: background-color var(--oi-transition);
+}
+
+.oi-table tbody tr:hover {
+  background-color: #f8fafd;
+}
+
+.oi-dropdown-menu {
+  border: 1px solid var(--oi-border);
+  border-radius: var(--oi-radius-md);
+  box-shadow: var(--oi-shadow-dropdown);
+  padding: 0.35rem 0;
+  min-width: 220px;
+}
+
+.oi-dropdown-menu .dropdown-item {
+  font-size: 0.875rem;
+}
+
+/* Modais Bootstrap refinados */
+.modal-content {
+  border: 1px solid var(--oi-border);
+  border-radius: var(--oi-radius-lg);
+  box-shadow: 0 20px 48px rgba(11, 31, 58, 0.18);
+}
+
+.modal-header {
+  border-bottom: 1px solid var(--oi-border);
+  padding: 1.125rem 1.5rem;
+}
+
+.modal-title {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--oi-text-primary);
+}
+
+.modal-body {
+  padding: 1.5rem;
+}
+
+.modal-footer {
+  border-top: 1px solid var(--oi-border);
+  padding: 1rem 1.5rem;
+  background-color: var(--oi-surface-subtle);
+  border-bottom-left-radius: var(--oi-radius-lg);
+  border-bottom-right-radius: var(--oi-radius-lg);
+}
+
+.form-label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--oi-text-secondary);
+  margin-bottom: 0.35rem;
+}
+
+.form-control,
+.form-select {
+  font-size: 0.875rem;
+  border-color: var(--oi-border-strong);
+  border-radius: var(--oi-radius-sm);
+  padding: 0.5rem 0.75rem;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--oi-blue-600);
+  box-shadow: 0 0 0 3px rgba(29, 92, 230, 0.14);
+}
+
+/* Preferência de movimento reduzido */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

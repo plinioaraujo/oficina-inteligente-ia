@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Oficina Inteligente IA — Gestão Automotiva</title>
+    <meta
+      name="description"
+      content="Protótipo visual de alta fidelidade para gestão de oficinas mecânicas com Painel Administrativo e Portal do Cliente mobile-first."
+    />
+    <meta property="og:title" content="Oficina Inteligente IA — Gestão Automotiva" />
+    <meta
+      property="og:description"
+      content="Protótipo visual de alta fidelidade para gestão de oficinas mecânicas com Painel Administrativo e Portal do Cliente mobile-first."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="oi-body">
+    <!-- =========================================================
+         AMBIENTE 1: PAINEL ADMINISTRATIVO (DESKTOP & TABLET)
+         Estrutura modular preparada para migração ao GAS HtmlService
+         ========================================================= -->
+    <div id="admin-shell" class="oi-admin-shell">
+      <!-- Sidebar lateral fixa (desktop) / drawer (tablet e mobile) -->
+      <aside id="admin-sidebar" class="oi-sidebar" aria-label="Menu principal administrativo">
+        <div class="oi-sidebar-header">
+          <a href="#dashboard" class="oi-brand" data-admin-route="dashboard">
+            <span class="oi-brand-mark" aria-hidden="true">
+              <i class="bi bi-gear-wide-connected"></i>
+            </span>
+            <span class="oi-brand-name">Oficina Inteligente IA</span>
+          </a>
+          <button
+            type="button"
+            class="oi-icon-btn oi-sidebar-close d-lg-none"
+            id="btn-close-sidebar"
+            aria-label="Fechar menu lateral"
+          >
+            <i class="bi bi-x-lg"></i>
+          </button>
+        </div>
+
+        <nav class="oi-sidebar-nav" id="admin-sidebar-nav">
+          <!-- Renderizado dinamicamente via JS para manter sincronização de badges/estado ativo -->
+        </nav>
+
+        <div class="oi-sidebar-footer">
+          <button
+            type="button"
+            class="oi-env-switch-sidebar"
+            id="btn-switch-to-client-sidebar"
+          >
+            <i class="bi bi-phone"></i>
+            <span>Abrir Portal do Cliente</span>
+            <i class="bi bi-arrow-up-right ms-auto"></i>
+          </button>
+          <div class="oi-demo-caption">
+            Protótipo visual · Dados fictícios
+          </div>
+        </div>
+      </aside>
+
+      <!-- Backdrop mobile/tablet da sidebar -->
+      <div id="sidebar-backdrop" class="oi-sidebar-backdrop" hidden></div>
+
+      <!-- Área Principal do Painel Administrativo -->
+      <div class="oi-admin-main">
+        <header class="oi-topbar">
+          <div class="oi-topbar-left">
+            <button
+              type="button"
+              class="oi-icon-btn d-lg-none"
+              id="btn-open-sidebar"
+              aria-label="Abrir menu lateral"
+            >
+              <i class="bi bi-list fs-5"></i>
+            </button>
+            <div class="oi-breadcrumb-wrap">
+              <span class="oi-breadcrumb-root">Operação</span>
+              <span class="oi-breadcrumb-sep" aria-hidden="true">/</span>
+              <h1 id="topbar-page-title" class="oi-page-title">Dashboard</h1>
+            </div>
+          </div>
+
+          <div class="oi-topbar-right">
+            <button
+              type="button"
+              class="btn oi-btn-ghost d-none d-sm-inline-flex align-items-center gap-2"
+              id="btn-switch-to-client"
+              title="Visualizar experiência independente do cliente"
+            >
+              <i class="bi bi-phone"></i>
+              <span>Portal do Cliente</span>
+            </button>
+
+            <button
+              type="button"
+              class="btn oi-btn-primary d-inline-flex align-items-center gap-2"
+              id="btn-topbar-new-os"
+            >
+              <i class="bi bi-plus-lg"></i>
+              <span class="d-none d-md-inline">Nova OS</span>
+            </button>
+
+            <div class="dropdown">
+              <button
+                type="button"
+                class="oi-user-trigger"
+                data-bs-toggle="dropdown"
+                aria-expanded="false"
+                aria-label="Menu do usuário"
+              >
+                <img
+                  src="/src/assets/images/avatar_manager_1797473081922.jpg"
+                  alt="Carlos Eduardo"
+                  class="oi-avatar-sm"
+                  referrerpolicy="no-referrer"
+                />
+                <span class="oi-user-meta d-none d-xl-flex">
+                  <span class="oi-user-name">Carlos Eduardo</span>
+                  <span class="oi-user-role">Gestor de Oficina</span>
+                </span>
+                <i class="bi bi-chevron-down small text-secondary d-none d-xl-inline"></i>
+              </button>
+              <ul class="dropdown-menu dropdown-menu-end oi-dropdown-menu">
+                <li class="px-3 py-2 border-bottom">
+                  <div class="fw-semibold small text-dark">Carlos Eduardo Silva</div>
+                  <div class="text-muted" style="font-size: 0.75rem;">carlos@oficinainteligente.demo</div>
+                </li>
+                <li>
+                  <button type="button" class="dropdown-item py-2" data-admin-route="configuracoes">
+                    <i class="bi bi-sliders me-2 text-secondary"></i>Configurações da Oficina
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="dropdown-item py-2" data-admin-route="usuarios">
+                    <i class="bi bi-people me-2 text-secondary"></i>Equipe e Permissões
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="dropdown-item py-2" id="btn-open-demo-info">
+                    <i class="bi bi-info-circle me-2 text-secondary"></i>Sobre este protótipo
+                  </button>
+                </li>
+                <li><hr class="dropdown-divider" /></li>
+                <li>
+                  <button type="button" class="dropdown-item py-2 text-primary fw-medium" id="btn-switch-to-client-menu">
+                    <i class="bi bi-phone me-2"></i>Ir para Portal do Cliente
+                  </button>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </header>
+
+        <!-- Conteúdo dinâmico das 12 telas administrativas -->
+        <main id="admin-content" class="oi-admin-content" tabindex="-1"></main>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         AMBIENTE 2: PORTAL INDEPENDENTE DO CLIENTE (MOBILE-FIRST)
+         ========================================================= -->
+    <div id="client-shell" class="oi-client-shell" hidden>
+      <!-- Renderizado inteiramente de forma independente pelo módulo clientPortalView.js -->
+    </div>
+
+    <!-- =========================================================
+         ROOT DE MODAIS BOOTSTRAP 5 E NOTIFICAÇÕES TOAST
+         ========================================================= -->
+    <div id="modal-root"></div>
+    <div id="toast-root" class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 1090;"></div>
+
+    <script type="module" src="/src/js/main.js"></script>
+  </body>
+</html>
